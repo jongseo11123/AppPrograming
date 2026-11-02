@@ -1,0 +1,323 @@
+- generic [ref=e3]:
+  - navigation [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - img "App Store" [ref=e9]
+        - button "App Store" [ref=e12] [cursor=pointer]: iPhone용
+      - generic [ref=e17]:
+        - generic [aria-hidden]: 검색
+        - searchbox "검색" [ref=e18]
+    - generic [ref=e20]:
+      - list [ref=e22]:
+        - listitem [ref=e23]:
+          - button "투데이" [ref=e24] [cursor=pointer]
+        - listitem [ref=e28]:
+          - button "게임" [ref=e29] [cursor=pointer]
+        - listitem [ref=e33]:
+          - button "앱" [ref=e34] [cursor=pointer]
+        - listitem [ref=e38]:
+          - button "Arcade" [ref=e39] [cursor=pointer]
+      - generic [ref=e43]:
+        - generic [ref=e45]: 카테고리
+        - list "카테고리" [ref=e46]:
+          - listitem [ref=e47]:
+            - button "카테고리" [ref=e48] [cursor=pointer]
+          - listitem [ref=e53]:
+            - button "사진 및 비디오" [ref=e54] [cursor=pointer]
+          - listitem [ref=e59]:
+            - button "건강 및 피트니스" [ref=e60] [cursor=pointer]
+          - listitem [ref=e65]:
+            - button "생산성" [ref=e66] [cursor=pointer]
+          - listitem [ref=e71]:
+            - button "엔터테인먼트" [ref=e72] [cursor=pointer]
+          - listitem [ref=e77]:
+            - button "액션" [ref=e78] [cursor=pointer]
+          - listitem [ref=e83]:
+            - button "어드벤처" [ref=e84] [cursor=pointer]
+          - listitem [ref=e89]:
+            - button "퍼즐" [ref=e90] [cursor=pointer]
+          - listitem [ref=e95]:
+            - button "인디" [ref=e96] [cursor=pointer]
+      - generic:
+        - list
+  - generic [ref=e101]:
+    - main [ref=e102]:
+      - generic [ref=e103]:
+        - generic [ref=e114]:
+          - heading "하마헬스 - 트레이너의 디테일한 회원 관리를 위한 앱" [level=1] [ref=e115]
+          - paragraph [ref=e117]: 트레이너의 디테일한 회원 관리를 위한 앱, 하마헬스
+          - paragraph [ref=e118]: iPhone 전용
+          - paragraph [ref=e119]: 무료 · iPhone⁠용으로 디자인됨 · macOS⁠용으로는 확인되지 않음
+          - button "공유" [ref=e121] [cursor=pointer]
+        - generic [ref=e126]:
+          - button "이전 페이지" [disabled] [ref=e127]
+          - list [ref=e128]:
+            - listitem [ref=e129]:
+              - link "1개의 평가 별 1 개" [ref=e131] [cursor=pointer]:
+                - /url: "#productRatings"
+                - generic [ref=e133]:
+                  - term [ref=e134]:
+                    - generic [ref=e135]: 1개의 평가
+                  - definition [ref=e136]:
+                    - generic [aria-hidden] [ref=e137]: "1.0"
+                    - list "별 1 개" [ref=e138]:
+                      - listitem [ref=e139]
+                      - listitem [ref=e140]
+                      - listitem [ref=e141]
+                      - listitem [ref=e142]
+                      - listitem [ref=e143]
+            - listitem [ref=e144]:
+              - link "연령 등급 전체 세" [ref=e146] [cursor=pointer]:
+                - /url: "#information"
+                - generic [ref=e148]:
+                  - term [ref=e149]:
+                    - generic [ref=e150]: 연령 등급
+                  - definition [ref=e151]:
+                    - generic [ref=e152]: 전체
+                    - generic [ref=e153]: 세
+            - listitem [ref=e155]:
+              - link "카테고리 건강 및 피트니스" [ref=e157] [cursor=pointer]:
+                - /url: "#information"
+                - generic [ref=e159]:
+                  - term [ref=e160]:
+                    - generic [ref=e161]: 카테고리
+                  - definition [ref=e162]:
+                    - generic [ref=e165]: 건강 및 피트니스
+            - listitem [ref=e167]:
+              - link "개발자 Min Kim" [ref=e169] [cursor=pointer]:
+                - /url: https://apps.apple.com/kr/developer/min-kim/id1783455650?platform=iphone
+                - generic [ref=e171]:
+                  - term [ref=e172]:
+                    - generic [ref=e173]: 개발자
+                  - definition [ref=e174]:
+                    - generic [ref=e176]: Min Kim
+            - listitem [ref=e178]:
+              - link "언어 EN 영어" [ref=e180] [cursor=pointer]:
+                - /url: "#information"
+                - generic [ref=e182]:
+                  - term [ref=e183]:
+                    - generic [ref=e184]: 언어
+                  - definition [ref=e185]:
+                    - generic [ref=e186]: EN
+                    - generic [ref=e187]: 영어
+            - listitem [aria-hidden] [ref=e189]:
+              - link [ref=e191] [cursor=pointer]:
+                - /url: "#information"
+                - generic [ref=e193]:
+                  - term [ref=e194]:
+                    - generic [ref=e195]: 크기
+                  - definition [ref=e196]:
+                    - generic [ref=e197]: "85.1"
+                    - generic [ref=e198]: MB
+          - button "다음 페이지" [ref=e200] [cursor=pointer]
+        - region "iPhone 앱 미리보기 및 스크린샷" [ref=e201]:
+          - generic [ref=e204]:
+            - button "이전 페이지" [disabled] [ref=e205]
+            - list [ref=e206]:
+              - listitem [ref=e207]:
+                - generic "스크린샷" [ref=e209]
+              - listitem [ref=e213]:
+                - generic "스크린샷" [ref=e215]
+              - listitem [ref=e219]:
+                - generic "스크린샷" [ref=e221]
+              - listitem [aria-hidden] [ref=e225]
+              - listitem [aria-hidden] [ref=e231]
+            - button "다음 페이지" [ref=e237] [cursor=pointer]
+          - generic [ref=e238]: iPhone
+        - paragraph [ref=e243]:
+          - generic [ref=e244]: 하마헬스는 트레이너가 회원 운동, 식단, 생활습관, 비포애프터 사진을 일괄적으로 관리할 수 있는 앱입니다. 하마헬스를 통해 회원 관리를 쉽고, 체계적으로 진행하여 회원님들의 PT수업 만족도를 높여보세요! ● 트레이너 기능 - 운동 일지 기록 및 공유 PT 수업 기록 뿐만 아니라 회원님이 개인 운동이 오실 때 개인 운동 루틴까지 보내드릴 수 있습니다. - 추천 식단 공유 및 식단 피드백 회원님께 맞는 추천 식단을 짜드리고, 회원님이 올리시는 식단도 확인할 수 있습니다. - 생활습관 관리 매일 수분 섭취량, 수면 시간 등을 확인하는 체크인을 통해 간과되기 쉬운 생활습관도 확인할 수 있습니다. 또, 코멘트 기능을 통해 식단과 생활습관에 대한 피드백도 줄 수 있습니다. - 비포-애프터 사진 항목 별로 비포애프터 사진을 기록할 수 있습니다. ● 회원 기능 - PT 수업 운동 일지 수업한 내용을 앱을 통해 언제든지 확인할 수 있습니다. - 개인화된 운동, 식단 확인 트레이너 선생님이 나의 목적에 맞게 구성한 식단과 운동 루틴을 확인할 수 있습니다. - 개인 운동 및 식단 기록 매일 자신이 진행한 운동 루틴 및 식단을 기록하고, 트레이너 선생님께 피드백받을 수 있습니다. - 생활습관 기록 매일 수면 시간, 수분 섭취량 등을 기록하고, 트레이너 선생님께 피드백 받을 수 있습니다. - 비포-애프터 사진 항목 별로 비포-애프터 사진을 기록할 수 있습니다. 하마헬스는 트레이너와 회원 모두에게 도움이 되는 앱이 되고자 합니다. 트레이너와 회원 모두의 의견을 반영하여 지속적인 업데이트를 할 계획이니, 고객 센터를 통해 의견 주시면 감사하겠습니다!
+          - button "더 보기" [ref=e246] [cursor=pointer]
+        - region "평가 및 리뷰" [ref=e247]:
+          - heading "평가 및 리뷰" [level=2] [ref=e250]
+          - list [ref=e251]:
+            - listitem [ref=e252]:
+              - generic [ref=e254]:
+                - generic [ref=e255]:
+                  - generic [ref=e256]: "1.0"
+                  - generic [ref=e257]: 5점 만점
+                - generic [ref=e258]:
+                  - generic [ref=e259]: 1개의 평가
+                  - generic [ref=e260]:
+                    - generic "별 5개, 0％" [ref=e261]
+                    - generic "별 4개, 0％" [ref=e269]
+                    - generic "별 3개, 0％" [ref=e276]
+                    - generic "별 2개, 0％" [ref=e282]
+                    - generic "별 1개, 100％" [ref=e287]
+        - region "새로운 소식" [ref=e292]:
+          - button [ref=e294] [cursor=pointer]:
+            - heading "새로운 소식" [level=2] [ref=e297]
+          - generic "새로운 소식" [ref=e299]:
+            - generic [ref=e300]:
+              - paragraph [ref=e301]:
+                - generic [ref=e302]: 운동·식단 기록에 트레이너 피드백 기능을 추가했습니다. 운동 기록의 메모로 바로 이동할 수 있도록 개선했습니다. 로그북과 체크인 메뉴 및 화면 구성을 개선했습니다.
+              - generic [ref=e303]:
+                - generic [ref=e304]: 버전 1.0.29
+                - time [ref=e305]: 10월 13일
+        - region "앱이 수집하는 개인정보" [ref=e306]:
+          - button [ref=e308] [cursor=pointer]:
+            - link "앱이 수집하는 개인정보" [ref=e310]:
+              - /url: "#"
+              - heading "앱이 수집하는 개인정보" [level=2] [ref=e312]
+          - paragraph [ref=e317]:
+            - text: Min Kim 개발자가 아래 설명된 데이터 처리 방식이 앱의 개인정보 처리방침에 포함되어 있을 수 있다고 표시했습니다. 자세한 내용은
+            - link "개발자의 개인정보 처리방침" [ref=e318] [cursor=pointer]:
+              - /url: https://quark-candytuft-2ca.notion.site/8db3520b683c49a68b484797514d47d1?pvs=4
+            - text: 을 참조하십시오.
+        - list [ref=e321]:
+          - listitem [ref=e322]:
+            - generic "사용자에게 연결되지 않은 데이터" [ref=e323]:
+              - heading "사용자에게 연결되지 않은 데이터" [level=3] [ref=e325]
+              - paragraph [ref=e326]: 다음 데이터가 수집될 수 있지만 신원에는 연결되지 않습니다.
+              - list [ref=e327]:
+                - listitem [ref=e328]: 연락처 정보
+        - paragraph [ref=e331]:
+          - text: 개인정보 처리방침은 사용하는 기능이나 사용자의 나이 등에 따라 달라질 수 있습니다.
+          - link "더 알⁠아⁠보⁠기" [ref=e332] [cursor=pointer]:
+            - /url: https://apps.apple.com/kr/iphone/story/id1538632801
+        - region "손쉬운 사용" [ref=e333]:
+          - heading "손쉬운 사용" [level=2] [ref=e337]
+          - paragraph [ref=e341]:
+            - text: 개발자가 이 앱이 지원하는 손쉬운 사용 기능을 아직 등록하지 않았습니다.
+            - link "더 알아보기" [ref=e342] [cursor=pointer]:
+              - /url: https://apps.apple.com/story/id1814164299
+        - region "정보" [ref=e343]:
+          - heading "정보" [level=2] [ref=e346]
+          - generic [ref=e347]:
+            - generic [ref=e348]:
+              - term [ref=e349]: 크기
+              - definition [ref=e350]: 85.1 MB
+            - generic [ref=e351]:
+              - term [ref=e352]: 카테고리
+              - definition [ref=e353]: 건강 및 피트니스
+            - generic [ref=e354]:
+              - term [ref=e355]: 호환성
+              - definition [ref=e356]:
+                - group [ref=e357]:
+                  - generic "iOS 16.0 이상 필요" [ref=e358] [cursor=pointer]
+            - generic [ref=e359]:
+              - term [ref=e360]: 언어
+              - definition [ref=e361]: 영어
+            - generic [ref=e362]:
+              - term [ref=e363]: 연령 등급
+              - definition [ref=e364]:
+                - group [ref=e365]:
+                  - generic "전체" [ref=e366] [cursor=pointer]
+            - generic [ref=e367]:
+              - term [ref=e368]: 제공자
+              - definition [ref=e369]:
+                - group [ref=e370]:
+                  - generic "Min Kim" [ref=e371] [cursor=pointer]
+            - generic [ref=e372]:
+              - term [ref=e373]: 저작권
+              - definition [ref=e374]: © hamaHealth
+        - listitem [ref=e377]:
+          - link "개인정보 처리방침 ↗" [ref=e379] [cursor=pointer]:
+            - /url: https://quark-candytuft-2ca.notion.site/8db3520b683c49a68b484797514d47d1?pvs=4
+            - generic [ref=e380]: 개인정보 처리방침
+            - text: ↗
+        - region "좋아할 만한 다른 앱" [ref=e381]:
+          - link "좋아할 만한 다른 앱" [ref=e383] [cursor=pointer]:
+            - /url: https://apps.apple.com/kr/app/6612035166?see-all=customers-also-bought-apps&platform=iphone
+            - heading "좋아할 만한 다른 앱" [level=2] [ref=e385]
+          - generic [ref=e389]:
+            - button "이전 페이지" [disabled] [ref=e390]
+            - list [ref=e391]:
+              - listitem [ref=e392]:
+                - link "보기 핏츠유 트레이너 효과적인 트레이닝 서비스를 제공할 수 있도록 지원합니다" [ref=e396] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/%ED%95%8F%EC%B8%A0%EC%9C%A0-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%84%88/id6504490224
+                  - generic [ref=e397]: 보기
+                  - generic [ref=e403]:
+                    - generic [ref=e404]: 핏츠유 트레이너
+                    - generic [ref=e406]: 효과적인 트레이닝 서비스를 제공할 수 있도록 지원합니다
+              - listitem [ref=e408]:
+                - link "보기 PTNER 피트너 - 운동기록, PT 회원관리 트레이너와 회원이 같이 쓰는 운동 기록" [ref=e412] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/ptner-%ED%94%BC%ED%8A%B8%EB%84%88-%EC%9A%B4%EB%8F%99%EA%B8%B0%EB%A1%9D-pt-%ED%9A%8C%EC%9B%90%EA%B4%80%EB%A6%AC/id6798088356
+                  - generic [ref=e413]: 보기
+                  - generic [ref=e419]:
+                    - generic [ref=e420]: PTNER 피트너 - 운동기록, PT 회원관리
+                    - generic [ref=e422]: 트레이너와 회원이 같이 쓰는 운동 기록
+              - listitem [ref=e424]:
+                - link "보기 트다 퍼스널 트레이너와 함께하는 체계적인 운동기록" [ref=e428] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/%ED%8A%B8%EB%8B%A4/id6762052368
+                  - generic [ref=e429]: 보기
+                  - generic [ref=e435]:
+                    - generic [ref=e436]: 트다
+                    - generic [ref=e438]: 퍼스널 트레이너와 함께하는 체계적인 운동기록
+              - listitem [ref=e440]:
+                - link "보기 GymPT - 트레이너를 위한 AI 기록 보조 앱 트레이너 전용 수업 기록 자동화 서비스" [ref=e444] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/gympt-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%84%88%EB%A5%BC-%EC%9C%84%ED%95%9C-ai-%EA%B8%B0%EB%A1%9D-%EB%B3%B4%EC%A1%B0-%EC%95%B1/id6746870137
+                  - generic [ref=e445]: 보기
+                  - generic [ref=e451]:
+                    - generic [ref=e452]: GymPT - 트레이너를 위한 AI 기록 보조 앱
+                    - generic [ref=e454]: 트레이너 전용 수업 기록 자동화 서비스
+              - listitem [ref=e456]:
+                - link "보기 Fit하니(트레이너) 건강 및 피트니스" [ref=e460] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/fit%ED%95%98%EB%8B%88-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%84%88/id6748899302
+                  - generic [ref=e461]: 보기
+                  - generic [ref=e467]:
+                    - generic [ref=e468]: Fit하니(트레이너)
+                    - generic [ref=e470]: 건강 및 피트니스
+              - listitem [ref=e472]:
+                - link "보기 스프린트 코치용 가장 편한 방식으로 식단과 운동을 관리하세요" [ref=e476] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/%EC%8A%A4%ED%94%84%EB%A6%B0%ED%8A%B8-%EC%BD%94%EC%B9%98%EC%9A%A9/id6673912278
+                  - generic [ref=e477]: 보기
+                  - generic [ref=e483]:
+                    - generic [ref=e484]: 스프린트 코치용
+                    - generic [ref=e486]: 가장 편한 방식으로 식단과 운동을 관리하세요
+              - listitem [aria-hidden] [ref=e488]:
+                - link [ref=e492] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/fit%ED%95%98%EB%8B%88-%ED%9A%8C%EC%9B%90/id6748895468
+                  - generic [ref=e493]: 보기
+                  - generic [ref=e499]:
+                    - generic [ref=e500]: Fit하니(회원)
+                    - generic [ref=e502]: 건강 및 피트니스
+              - listitem [aria-hidden] [ref=e504]:
+                - link [ref=e508] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/%EB%8D%A4%EB%B2%A8%EB%B2%84%EC%8A%A4/id6740898827
+                  - generic [ref=e509]: 보기
+                  - generic [ref=e515]:
+                    - generic [ref=e516]: 덤벨버스
+                    - generic [ref=e518]: 트레이너의 기록을 널리 이롭게
+              - listitem [aria-hidden] [ref=e520]:
+                - link [ref=e524] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/%ED%97%AC%EC%8A%A4in-%ED%8A%B8%EB%A0%88%EC%9D%B4%EB%84%88/id6479285515
+                  - generic [ref=e525]: 보기
+                  - generic [ref=e531]:
+                    - generic [ref=e532]: 헬스iN 트레이너
+                    - generic [ref=e534]: 헬스iN 회원 관리 시스템 관리자용 앱
+              - listitem [aria-hidden] [ref=e536]:
+                - link [ref=e540] [cursor=pointer]:
+                  - /url: https://apps.apple.com/kr/app/%ED%95%8F%EC%B8%A0%EC%9C%A0/id6544784222
+                  - generic [ref=e541]: 보기
+                  - generic [ref=e547]:
+                    - generic [ref=e548]: 핏츠유
+                    - generic [ref=e550]: 당신에게 꼭 맞는 운동 관리 파트너
+            - button "다음 페이지" [ref=e552] [cursor=pointer]
+    - generic [ref=e554]:
+      - generic [ref=e556]:
+        - button "대한민국" [ref=e557] [cursor=pointer]
+        - list [ref=e558]:
+          - listitem [ref=e559]:
+            - link "이 페이지는 English (UK)로 제공됩니다." [ref=e560] [cursor=pointer]:
+              - /url: "?l=en-GB"
+              - text: English (UK)
+      - generic [ref=e561]:
+        - paragraph [ref=e562]:
+          - generic [ref=e563]:
+            - text: Copyright © 2026
+            - link "Apple Inc." [ref=e564] [cursor=pointer]:
+              - /url: https://www.apple.com/kr/
+          - text: 모든 권리 보유.
+        - list [ref=e565]:
+          - listitem [ref=e566]:
+            - link "인터넷 서비스 약관" [ref=e567] [cursor=pointer]:
+              - /url: https://www.apple.com/kr/legal/internet-services/
+          - listitem [ref=e568]:
+            - link "App Store 및 개인정보 보호" [ref=e569] [cursor=pointer]:
+              - /url: https://www.apple.com/legal/privacy/data/ko/app-store/
+          - listitem [ref=e570]:
+            - link "쿠키 경고" [ref=e571] [cursor=pointer]:
+              - /url: https://www.apple.com/kr/legal/privacy/kr/cookies/
+          - listitem [ref=e572]:
+            - link "지원" [ref=e573] [cursor=pointer]:
+              - /url: https://support.apple.com/ko-kr/billing
