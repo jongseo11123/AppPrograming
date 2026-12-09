@@ -1,17 +1,25 @@
-# week5
+# 5주차 - 상태 기능과 작업 컨텍스트
 
-A new Flutter project.
+과제 파일 폴더: [5주차 과제](5주차%20과제/)
 
-## Getting Started
+## 실행 화면
 
-This project is a starting point for a Flutter application.
+### 1. 메모장
 
-A few resources to get you started if this is your first Flutter project:
+![메모장](5주차%20과제/9-28%20과제%201.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 2. 타이머
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+![타이머](5주차%20과제/9-28%20과제%202.png)
+
+### 3. Flutter 위젯 알아보기
+
+![Flutter 위젯 알아보기](5주차%20과제/9-28%20과제%203.png)
+
+### 4. 위젯 트리 이해하기
+
+![위젯 트리 이해하기](5주차%20과제/9-28%20과제%204.png)
+
+### 5. 프로필
+
+![프로필](5주차%20과제/9-28%20과제%205.png)

@@ -1,17 +1,55 @@
-# week11
+# 11주차 - 개발 기록 (식단 기록, 회원 검색)
 
-A new Flutter project.
+과제 파일 폴더: [11주차 과제](11주차%20과제/)
 
-## Getting Started
 
-This project is a starting point for a Flutter application.
+- 앱: PT노트 (트레이너 화면)
+- 커밋: (작성)
 
-A few resources to get you started if this is your first Flutter project:
+### 이번에 구현·확인한 사용자 행동
+1. 트레이너가 회원 상세의 식단 탭에서 끼니와 내용을 적어 식단 기록을 추가한다
+2. 트레이너가 회원 목록에서 이름으로 회원을 검색한다
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 상태·데이터와 지켜야 할 규칙
+| 데이터 | 내용 | 규칙 |
+|---|---|---|
+| MealLog | 회원, 날짜, 끼니(아침/점심/저녁/간식), 내용 | 식단은 선택한 회원에게만 저장된다 / 같은 날짜끼리 묶어서 보여 준다 |
+| 검색어 | 검색창에 입력한 글자 | 원본 회원 목록은 바꾸지 않고, 화면에 보여 줄 목록만 걸러서 계산한다 |
+| 오늘 기록 수 | 오늘 기록이 있는 회원 수 | 따로 저장하지 않고 기록에서 계산한다 |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 확인 기록
+| # | 입력 / 행동 | 기대 결과 | 실제 결과 | 판정 | 증거 |
+|---|---|---|---|---|---|
+| 1 | 가영 상세 → 식단 탭 (기록 없음) | 빈 상태 안내 | "식단 기록이 없습니다" 안내와 식단 추가 버튼 표시 | 통과 | 11-9 과제 1.png |
+| 2 | 식단 추가 → 아침, 내용 입력 후 저장 | 오늘 날짜 아래에 식단이 생김 | "12월 7일(월) · 오늘" 아래에 아침 기록 1건 표시 | 통과 | 11-9 과제 2.png |
+| 3 | 검색창에 "가" 입력 | 이름에 "가"가 들어간 회원만 보임 | 가영 카드가 보이고, 저장된 운동 기록 때문에 "마지막 운동 오늘"로 표시됨 | 통과 | 11-9 과제 3.png |
+| 4 | 검색창에 "철수" 입력 | 결과 없음 안내 | "\"철수\" 검색 결과가 없습니다" 안내 표시 | 통과 | 11-9 과제 4.png |
+
+### 실패·미실행·미완료
+- 검색 확인 때 회원이 1명뿐이라, 여러 명 중에서 걸러지는지는 확인하지 못함 (미검증)
+- 식단 내용은 자유 입력이라 이상한 값도 그대로 저장됨 → 길이 제한 정도만 검토
+- 데이터가 메모리에만 있어서 새로고침하면 사라짐 (미완료)
+- 회원 화면은 아직 "준비 중"
+
+### 다음 작업
+- 회원 2명 이상으로 검색 다시 확인
+- 12주차 중간발표 준비 (발표자료 1~3쪽)
+- 회원 화면: 트레이너 선택, 기구 사용법
+
+## 실행 화면
+
+### 1. 식단 기록이 없을 때
+
+![식단 기록이 없을 때](11주차%20과제/11-9%20과제%201.png)
+
+### 2. 식단 추가 결과
+
+![식단 추가 결과](11주차%20과제/11-9%20과제%202.png)
+
+### 3. "가" 검색
+
+!["가" 검색](11주차%20과제/11-9%20과제%203.png)
+
+### 4. "철수" 검색 결과 없음
+
+!["철수" 검색 결과 없음](11주차%20과제/11-9%20과제%204.png)

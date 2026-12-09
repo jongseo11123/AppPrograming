@@ -1,17 +1,25 @@
-# week2
+# 2주차 - 첫 Flutter 실행 증거 묶음
 
-A new Flutter project.
+과제 파일 폴더: [2주차 과제](2주차%20과제/)
 
-## Getting Started
+## 실행 화면
 
-This project is a starting point for a Flutter application.
+### 1. git --version
 
-A few resources to get you started if this is your first Flutter project:
+![git --version](2주차%20과제/9-7%20과제%201.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 2. flutter --version
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+![flutter --version](2주차%20과제/9-7%20과제%202.png)
+
+### 3. flutter doctor -v (1)
+
+![flutter doctor -v (1)](2주차%20과제/9-7%20과제%203.png)
+
+### 4. flutter doctor -v (2)
+
+![flutter doctor -v (2)](2주차%20과제/9-7%20과제%204.png)
+
+### 5. flutter devices
+
+![flutter devices](2주차%20과제/9-7%20과제%205.png)

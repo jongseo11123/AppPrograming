@@ -1,17 +1,17 @@
-# week6
+# 6주차 - 로딩·성공·실패가 구분되는 공지 앱
 
-A new Flutter project.
+과제 파일 폴더: [6주차 과제](6주차%20과제/)
 
-## Getting Started
+## 실행 화면
 
-This project is a starting point for a Flutter application.
+### 1. 로딩
 
-A few resources to get you started if this is your first Flutter project:
+![로딩](6주차%20과제/10-5%20과제%201.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 2. 성공 (공지 목록)
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+![성공 (공지 목록)](6주차%20과제/10-5%20과제%202.png)
+
+### 3. 실패 (오류와 다시 시도)
+
+![실패 (오류와 다시 시도)](6주차%20과제/10-5%20과제%203.png)

@@ -1,17 +1,13 @@
-# week4
+# 4주차 - 위젯을 조합한 모바일 화면
 
-A new Flutter project.
+과제 파일 폴더: [4주차 과제](4주차%20과제/)
 
-## Getting Started
+## 실행 화면
 
-This project is a starting point for a Flutter application.
+### 1. 표준 계산기
 
-A few resources to get you started if this is your first Flutter project:
+![표준 계산기](4주차%20과제/9-21%20과제%201.png)
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+### 2. 더하기 계산기
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+![더하기 계산기](4주차%20과제/9-21%20과제%202.png)
