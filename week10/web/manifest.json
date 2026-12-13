@@ -1,11 +1,11 @@
 {
-    "name": "week10",
-    "short_name": "week10",
+    "name": "핏이음",
+    "short_name": "핏이음",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "핏이음: 트레이너와 회원이 함께 쓰는 운동 일지",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

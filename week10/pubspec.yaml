@@ -1,5 +1,5 @@
 name: week10
-description: "A new Flutter project."
+description: "핏이음: 트레이너와 회원이 함께 쓰는 운동 일지"
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
@@ -57,45 +57,10 @@ flutter:
   # the material Icons class.
   uses-material-design: true
 
-  # 디자인 방향 비교용 글꼴 (모두 SIL OFL, 상업적 사용 가능).
-  # 방향이 정해지면 쓰지 않는 글꼴은 지운다.
+  # 앱 글꼴: SUIT (SIL Open Font License 1.1, 상업적 사용 가능)
   fonts:
-    - family: GothicA1
-      fonts:
-        - asset: assets/fonts/GothicA1-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/GothicA1-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/GothicA1-Bold.ttf
-          weight: 700
-        - asset: assets/fonts/GothicA1-ExtraBold.ttf
-          weight: 800
-        - asset: assets/fonts/GothicA1-Black.ttf
-          weight: 900
-    - family: BarlowCondensed
-      fonts:
-        - asset: assets/fonts/BarlowCondensed-SemiBold.ttf
-          weight: 600
-        - asset: assets/fonts/BarlowCondensed-Bold.ttf
-          weight: 700
-    - family: GowunBatang
-      fonts:
-        - asset: assets/fonts/GowunBatang-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/GowunBatang-Bold.ttf
-          weight: 700
-    - family: IBMPlexSansKR
-      fonts:
-        - asset: assets/fonts/IBMPlexSansKR-Regular.ttf
-          weight: 400
-        - asset: assets/fonts/IBMPlexSansKR-Medium.ttf
-          weight: 500
-        - asset: assets/fonts/IBMPlexSansKR-SemiBold.ttf
-          weight: 600
     - family: SUIT
       fonts:
-        - asset: assets/fonts/SUIT-Regular.ttf
-          weight: 400
         - asset: assets/fonts/SUIT-Medium.ttf
           weight: 500
         - asset: assets/fonts/SUIT-SemiBold.ttf

@@ -2,34 +2,39 @@ import 'package:flutter/material.dart';
 
 import '../models/member.dart';
 import '../models/member_store.dart';
+import '../models/pt_session.dart';
 import '../theme/app_theme.dart';
-import '../widgets/empty_state.dart';
-import '../widgets/member_card.dart';
+import '../utils/date_utils.dart';
+import '../widgets/app_controls.dart';
+import '../widgets/record_sheets.dart';
 import 'add_member_screen.dart';
+import 'home_view.dart';
 import 'member_detail_screen.dart';
+import 'schedule_view.dart';
 
-/// 트레이너 홈: 인사, 회원 수 요약, 검색, 회원 목록.
+/// 트레이너 화면. 하단 바로 세 탭을 오간다.
+/// 홈 탭: 오늘 수업과 챙길 회원.
+/// 회원 탭: 회원 목록, 이름 검색, 회원 추가.
+/// 일정 탭: 오늘부터의 PT 일정, 일정 추가.
 class TrainerHomeScreen extends StatefulWidget {
-  const TrainerHomeScreen({
-    super.key,
-    required this.store,
-    required this.trainerName,
-  });
+  const TrainerHomeScreen({super.key, required this.store});
 
   final MemberStore store;
-  final String trainerName;
 
   @override
   State<TrainerHomeScreen> createState() => _TrainerHomeScreenState();
 }
 
 class _TrainerHomeScreenState extends State<TrainerHomeScreen> {
-  final _searchController = TextEditingController();
+  final _search = TextEditingController();
   String _query = '';
+
+  /// 0: 홈, 1: 회원, 2: 일정.
+  int _tab = 0;
 
   @override
   void dispose() {
-    _searchController.dispose();
+    _search.dispose();
     super.dispose();
   }
 
@@ -43,7 +48,7 @@ class _TrainerHomeScreenState extends State<TrainerHomeScreen> {
 
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(SnackBar(content: Text('${added.name} 회원을 추가했습니다')));
+      ..showSnackBar(SnackBar(content: Text('${added.name} 회원을 추가했어요')));
   }
 
   void _openDetail(Member member) {
@@ -55,63 +60,152 @@ class _TrainerHomeScreenState extends State<TrainerHomeScreen> {
     );
   }
 
+  Future<void> _openAddSession() async {
+    final messenger = ScaffoldMessenger.of(context)..removeCurrentSnackBar();
+    final members = widget.store.members;
+    if (members.isEmpty) {
+      messenger.showSnackBar(
+        const SnackBar(content: Text('회원 탭에서 회원을 먼저 추가해 주세요')),
+      );
+      return;
+    }
+    final session = await showSessionSheet(context, members);
+    if (session != null) widget.store.addSession(session);
+  }
+
+  void _deleteSession(PtSession session) {
+    widget.store.removeSession(session);
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(
+        SnackBar(
+          content: Text('${session.member.name} 회원 일정을 지웠어요'),
+          action: SnackBarAction(
+            label: '되돌리기',
+            onPressed: () => widget.store.addSession(session),
+          ),
+        ),
+      );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: _openAddMember,
-        icon: const Icon(Icons.person_add_alt_1),
-        label: const Text(
-          '회원 추가',
-          style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700),
-        ),
+      bottomNavigationBar: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          // 홈 탭에는 추가 버튼이 없다.
+          if (_tab != 0)
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSize.page,
+                8,
+                AppSize.page,
+                10,
+              ),
+              child: _tab == 1
+                  ? PrimaryButton(
+                      label: '회원 추가',
+                      icon: Icons.add,
+                      onPressed: _openAddMember,
+                    )
+                  : PrimaryButton(
+                      label: '일정 추가',
+                      icon: Icons.add,
+                      onPressed: _openAddSession,
+                    ),
+            ),
+          _TabBar(
+            index: _tab,
+            onChanged: (i) {
+              ScaffoldMessenger.of(context).removeCurrentSnackBar();
+              setState(() => _tab = i);
+            },
+          ),
+        ],
       ),
       body: SafeArea(
-        // 저장소가 바뀔 때마다(회원·기록 추가/삭제) 다시 그린다.
+        bottom: false,
+        // 저장소가 바뀔 때마다(회원·기록·일정 추가/삭제) 다시 그린다.
         child: ListenableBuilder(
           listenable: widget.store,
           builder: (context, _) {
+            if (_tab == 0) {
+              return HomeView(
+                store: widget.store,
+                onOpenMember: _openDetail,
+                onToggleDone: widget.store.toggleSessionDone,
+              );
+            }
+            if (_tab == 2) {
+              return ScheduleView(
+                store: widget.store,
+                onOpenMember: _openDetail,
+                onDelete: _deleteSession,
+                onToggleDone: widget.store.toggleSessionDone,
+              );
+            }
             final members = widget.store.members;
-            final filtered = members
+            final todayCount = widget.store.recordedTodayCount;
+            final found = members
                 .where((m) => m.name.contains(_query))
                 .toList();
 
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _Header(
-                  trainerName: widget.trainerName,
-                  totalCount: members.length,
-                  todayCount: widget.store.recordedTodayCount,
-                ),
+                const TopBar(backLabel: '처음 화면으로'),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(
-                    kPagePadding,
-                    16,
-                    kPagePadding,
-                    4,
+                  padding: const EdgeInsets.symmetric(horizontal: AppSize.page),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.baseline,
+                    textBaseline: TextBaseline.alphabetic,
+                    children: [
+                      const Text('내 회원', style: AppText.display),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          todayCount > 0
+                              ? '${members.length}명, 오늘 기록 $todayCount명'
+                              : '${members.length}명',
+                          style: AppText.body.copyWith(color: AppColors.sub),
+                        ),
+                      ),
+                    ],
                   ),
+                ),
+                const SizedBox(height: 14),
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: AppSize.page),
                   child: TextField(
-                    controller: _searchController,
-                    onChanged: (value) => setState(() => _query = value.trim()),
+                    key: const Key('member-search'),
+                    controller: _search,
+                    onChanged: (v) => setState(() => _query = v.trim()),
+                    style: AppText.body,
                     textInputAction: TextInputAction.search,
                     decoration: InputDecoration(
-                      hintText: '회원 이름 검색',
-                      prefixIcon: const Icon(Icons.search),
+                      hintText: '이름으로 찾기',
+                      prefixIcon: const Icon(
+                        Icons.search,
+                        color: AppColors.sub,
+                      ),
                       suffixIcon: _query.isEmpty
                           ? null
                           : IconButton(
                               tooltip: '검색어 지우기',
-                              icon: const Icon(Icons.close),
+                              icon: const Icon(
+                                Icons.close,
+                                color: AppColors.sub,
+                              ),
                               onPressed: () {
-                                _searchController.clear();
+                                _search.clear();
                                 setState(() => _query = '');
                               },
                             ),
                     ),
                   ),
                 ),
-                Expanded(child: _buildList(members, filtered)),
+                Expanded(child: _buildGrid(members, found)),
               ],
             );
           },
@@ -120,101 +214,189 @@ class _TrainerHomeScreenState extends State<TrainerHomeScreen> {
     );
   }
 
-  Widget _buildList(List<Member> members, List<Member> filtered) {
+  Widget _buildGrid(List<Member> members, List<Member> found) {
     if (members.isEmpty) {
-      return const EmptyState(
-        icon: Icons.group_outlined,
-        title: '등록된 회원이 없습니다',
-        description: '아래 "회원 추가" 버튼으로 첫 회원을 등록하세요.',
+      return const EmptyNote(
+        title: '아직 회원이 없어요',
+        body: '아래 버튼으로 첫 회원을 추가해 주세요.',
       );
     }
-    if (filtered.isEmpty) {
-      return EmptyState(
-        icon: Icons.search_off,
-        title: '"$_query" 검색 결과가 없습니다',
-        description: '이름을 다시 확인해 보세요.',
+    if (found.isEmpty) {
+      return EmptyNote(
+        title: '"$_query" 회원을 못 찾았어요',
+        body: '이름을 다시 확인하거나, 새 회원으로 추가해 주세요.',
       );
     }
-    return ListView.separated(
-      // 아래 여백은 회원 추가 버튼에 마지막 카드가 가리지 않게 넉넉히 둔다.
-      padding: const EdgeInsets.fromLTRB(kPagePadding, 12, kPagePadding, 96),
-      itemCount: filtered.length,
-      separatorBuilder: (_, _) => const SizedBox(height: 10),
-      itemBuilder: (context, index) {
-        final member = filtered[index];
-        return MemberCard(
-          key: ValueKey(member.id),
-          member: member,
-          onTap: () => _openDetail(member),
-        );
-      },
+
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(AppSize.page, 14, AppSize.page, 16),
+      children: [
+        const Hairline(),
+        for (final m in found) ...[
+          _MemberRow(
+            key: ValueKey(m.id),
+            member: m,
+            onTap: () => _openDetail(m),
+          ),
+          const Hairline(),
+        ],
+      ],
     );
   }
 }
 
-class _Header extends StatelessWidget {
-  const _Header({
-    required this.trainerName,
-    required this.totalCount,
-    required this.todayCount,
-  });
+/// 트레이너 화면 맨 아래의 탭 바: 홈 / 회원 / 일정.
+class _TabBar extends StatelessWidget {
+  const _TabBar({required this.index, required this.onChanged});
 
-  final String trainerName;
-  final int totalCount;
-  final int todayCount;
+  final int index;
+  final ValueChanged<int> onChanged;
 
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(kPagePadding, 12, 8, 0),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: Text(
-                  '$trainerName 트레이너님',
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    color: AppColors.text,
+  Widget _item(int i, String label, IconData icon, IconData iconOn) {
+    final on = i == index;
+    final color = on ? AppColors.ink : AppColors.sub;
+    return Expanded(
+      child: Semantics(
+        button: true,
+        selected: on,
+        child: InkWell(
+          onTap: () => onChanged(i),
+          child: SizedBox(
+            height: 64,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Container(
+                  width: 28,
+                  height: 4,
+                  color: on ? AppColors.accent : AppColors.ground,
+                ),
+                const SizedBox(height: 5),
+                Icon(on ? iconOn : icon, size: 24, color: color),
+                const SizedBox(height: 2),
+                Text(
+                  label,
+                  style: AppText.caption.copyWith(
+                    color: color,
+                    fontWeight: on ? FontWeight.w800 : FontWeight.w600,
                   ),
                 ),
-              ),
-              IconButton(
-                tooltip: '시작 화면으로',
-                icon: const Icon(Icons.logout),
-                color: AppColors.textSub,
-                onPressed: () => Navigator.of(context).pop(),
-              ),
-            ],
-          ),
-          const SizedBox(height: 2),
-          Text.rich(
-            TextSpan(
-              style: const TextStyle(fontSize: 15, color: AppColors.textSub),
-              children: [
-                const TextSpan(text: '전체 회원 '),
-                _count('$totalCount명'),
-                const TextSpan(text: '  ·  오늘 기록 '),
-                _count('$todayCount명'),
               ],
             ),
           ),
-        ],
+        ),
       ),
     );
   }
 
-  TextSpan _count(String text) {
-    return TextSpan(
-      text: text,
-      style: const TextStyle(
-        fontWeight: FontWeight.w700,
-        color: AppColors.text,
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.ground,
+      child: SafeArea(
+        top: false,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Hairline(),
+            Row(
+              children: [
+                _item(0, '홈', Icons.home_outlined, Icons.home),
+                _item(1, '회원', Icons.people_outline, Icons.people),
+                _item(2, '일정', Icons.event_outlined, Icons.event),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// 회원 한 명의 줄: 이름, 목표, 몸 상태, 남은 PT, 오늘 기록 여부.
+class _MemberRow extends StatelessWidget {
+  const _MemberRow({super.key, required this.member, required this.onTap});
+
+  final Member member;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final workouts = member.workoutCountOn(today());
+    final meals = member.mealCountOn(today());
+    final isToday = workouts + meals > 0;
+    final last = member.lastRecordDate;
+    final status = isToday
+        ? [
+            if (workouts > 0) '운동 $workouts',
+            if (meals > 0) '식단 $meals',
+          ].join(', ')
+        : last == null
+        ? '기록 없음'
+        : '마지막 기록 ${relativeDay(last)}';
+
+    return Semantics(
+      button: true,
+      label:
+          '${member.name}, 목표 ${member.goal}, '
+          '${member.ptLeft == null ? '' : '남은 PT ${member.ptLeft}회, '}'
+          '${member.condition.isEmpty ? '' : '몸 상태 ${member.condition}, '}'
+          '${isToday ? '오늘 $status' : status}',
+      child: InkWell(
+        onTap: onTap,
+        child: ExcludeSemantics(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        member.name,
+                        style: AppText.title,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        member.goal,
+                        style: AppText.sub,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      if (member.condition.isNotEmpty)
+                        Text(
+                          member.condition,
+                          style: AppText.sub,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    Text(
+                      isToday ? '오늘 $status' : status,
+                      style: isToday
+                          ? AppText.label.copyWith(color: AppColors.accentInk)
+                          : AppText.sub,
+                    ),
+                    if (member.ptLeft case final left?) ...[
+                      const SizedBox(height: 4),
+                      Text('PT $left회', style: AppText.row),
+                    ],
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }

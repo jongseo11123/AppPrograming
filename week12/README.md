@@ -1,17 +1,36 @@
-# week12
+# 12주차 - 중간발표 준비
 
-A new Flutter project.
+과제 파일 폴더: [12주차 과제](12주차%20과제/)
 
-## Getting Started
+- 앱: 핏이음 (PT 회원관리 앱, 코드는 `week10/`)
+- 발표: 2분 30초 + 시연 영상 30초, 합쳐서 3분 이내
 
-This project is a starting point for a Flutter application.
+| 문서 | 파일 |
+|---|---|
+| 발표자료 (5장) | [핏이음_중간발표.pptx](12주차%20과제/핏이음_중간발표.pptx) |
+| 발표 대본 | [발표대본.md](12주차%20과제/발표대본.md) |
+| 시연 영상 촬영 대본 | [시연대본.md](12주차%20과제/시연대본.md) |
+| 발표자료에 쓴 앱 화면 | [screens](12주차%20과제/screens/) |
 
-A few resources to get you started if this is your first Flutter project:
+### 발표자료 구성과 채점 기준
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+| 슬라이드 | 내용 | 채점 기준 |
+|---|---|---|
+| 1 | 누가 쓰는 앱인지, 앱으로 하는 일, 문제와 그 때문에 생기는 손해 | 1. 주제·문제 정의 |
+| 2 | 확인한 사실과 확인 방법, 확인하지 못한 가정과 확인 방법, 핵심 기능과 달라지는 일 | 1. 확인한 사실·가정·핵심 가치 |
+| 3 | AI에게 맡긴 홈 탭 작업: 요청과 조건, 첫 결과와 고친 이유, 준 자료, AGENTS.md 규칙, 작업 순서 | 2. 프롬프트·컨텍스트 엔지니어링 |
+| 4 | 처음 동작 → 발견한 문제 → 바꾼 것 → 달라진 결과 / 처음 세운 목표(회원 한 명의 기록이 한 화면에) → 달성 기준 → 확인한 행동 → 실제 결과 | 3. 개발 과정·목표 달성 |
+| 5 | 시연 순서와 영상 재생 버튼 | 3. 시연 |
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+### 핵심 기능
+
+홈 탭. 앱을 켜면 오늘 수업과 챙길 회원이 한 화면에 나오고, 여기서 수업 완료를 체크하면 남은 PT 횟수가 줄어든다.
+
+<img src="12주차%20과제/screens/p_home.png" alt="홈 탭" width="300"> <img src="12주차%20과제/screens/p_home_done.png" alt="수업 완료 뒤 홈 탭" width="300">
+
+### 아직 남은 일 (직접 해야 하는 것)
+
+- 시연 영상 촬영 (시연대본.md 순서대로, 30초)
+- 영상을 올리고 발표자료 5번 슬라이드 버튼에 링크 넣기
+- 알람을 맞추고 대본을 소리 내어 읽어 3분 안에 끝나는지 확인
+- 크롬에서 앱을 직접 눌러 보기 (지금까지는 위젯 테스트와 화면 캡처로 확인함)

@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# 예전 디자인 시안과 백업 (작업한 컴퓨터에만 둔다)
+/lib/draft*
+/after/
+*.tgz
+/디자인개편_결과.md
