@@ -18,5 +18,4 @@
 - 화면을 바꿨으면 `.claude/skills/flutter-screen-check` 스킬 순서대로 화면을 캡처해 직접 본다.
 
 ## 커밋
-- 커밋 메시지에 Co-Authored-By나 Claude 문구를 넣지 않는다.
 - 커밋과 올리기(push)는 사용자가 하라고 할 때만 한다.
