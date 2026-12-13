@@ -77,4 +77,4 @@ testWidgets('이름이나 목표를 비우고 저장하면 오류가 뜨고 저�
 ## 5. 스킬 경로와 커밋
 - 스킬 경로: `.claude/skills/flutter-screen-check/SKILL.md` (analyze → test → 화면 캡처 → 캡처 확인 → 정리 → 크롬 실행 순서)
 - 작업 규칙: `AGENTS.md` (저장소 맨 위)
-- 변경 커밋: (작성)
+- 변경 커밋: 6f23eed
