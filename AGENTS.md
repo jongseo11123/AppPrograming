@@ -15,7 +15,7 @@
 
 ## 확인
 - 코드를 바꾼 뒤에는 `week10`에서 `flutter analyze`(문제 0건)와 `flutter test`(전부 통과)를 돌린다.
-- 화면을 바꿨으면 `.claude/skills/flutter-screen-check` 스킬 순서대로 화면을 캡처해 직접 본다.
+- 화면을 바꿨으면 `SKILL.md`(flutter-screen-check)에 적힌 순서대로 화면을 캡처해 직접 본다.
 
 ## 커밋
 - 커밋과 올리기(push)는 사용자가 하라고 할 때만 한다.
