@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../models/lesson_note.dart';
 import '../models/meal_record.dart';
 import '../models/member.dart';
 import '../models/pt_session.dart';
@@ -25,6 +26,15 @@ Future<MealRecord?> showMealSheet(BuildContext context) =>
       isScrollControlled: true,
       useSafeArea: true,
       builder: (_) => const _MealSheet(),
+    );
+
+/// 수업 기록을 적는 바텀시트. 저장하면 기록을 돌려준다.
+Future<LessonNote?> showLessonSheet(BuildContext context) =>
+    showModalBottomSheet<LessonNote>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      builder: (_) => const _LessonSheet(),
     );
 
 /// PT 일정을 잡는 바텀시트. 저장하면 일정을 돌려준다.
@@ -336,6 +346,58 @@ class _MealSheetState extends State<_MealSheet> {
           minLines: 2,
           maxLines: 4,
           decoration: const InputDecoration(hintText: '예: 닭가슴살 샐러드, 고구마 1개'),
+        ),
+      ],
+    );
+  }
+}
+
+class _LessonSheet extends StatefulWidget {
+  const _LessonSheet();
+
+  @override
+  State<_LessonSheet> createState() => _LessonSheetState();
+}
+
+class _LessonSheetState extends State<_LessonSheet> {
+  final _content = TextEditingController();
+  DateTime _date = today();
+  String? _error;
+
+  @override
+  void dispose() {
+    _content.dispose();
+    super.dispose();
+  }
+
+  void _save() {
+    final content = _content.text.trim();
+    if (content.isEmpty) {
+      setState(() => _error = '수업 내용을 적어 주세요');
+      return;
+    }
+    Navigator.of(context).pop(LessonNote(date: _date, content: content));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return _SheetFrame(
+      title: '수업 기록 추가',
+      saveLabel: '수업 기록 저장',
+      onSave: _save,
+      date: _date,
+      onDateChanged: (d) => setState(() => _date = d),
+      children: [
+        FieldLabel('수업 내용', error: _error),
+        TextField(
+          key: const Key('lesson-content'),
+          controller: _content,
+          style: AppText.body,
+          minLines: 3,
+          maxLines: 6,
+          decoration: const InputDecoration(
+            hintText: '예: 하체. 스쿼트 자세 교정, 다음에 5kg 올리기',
+          ),
         ),
       ],
     );

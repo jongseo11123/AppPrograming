@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/lesson_note.dart';
 import '../models/meal_record.dart';
 import '../models/member.dart';
 import '../models/member_store.dart';
@@ -11,9 +12,9 @@ import '../widgets/record_sheets.dart';
 import '../widgets/record_views.dart';
 import 'add_member_screen.dart';
 
-/// 회원 상세 (핵심 화면): 회원 한 명의 운동 기록과 식단을 탭으로 모아 본다.
+/// 회원 상세 (핵심 화면): 회원 한 명의 운동 기록, 식단, 수업 기록을 탭으로 모아 본다.
 /// 머리에 최근 7일이 달력 칸으로 보이고, 운동 기록은 표처럼 줄 맞춰 쌓인다. 이 화면은 넘겨받은 [member]의 기록만 읽고 쓴다.
-/// [solo]면 개인회원이 자기 기록을 보는 화면이다.
+/// [solo]면 개인회원이 자기 기록을 보는 화면이다. 수업 탭은 트레이너에게만 보인다.
 class MemberDetailScreen extends StatefulWidget {
   const MemberDetailScreen({
     super.key,
@@ -27,7 +28,7 @@ class MemberDetailScreen extends StatefulWidget {
   final Member member;
   final bool solo;
 
-  /// 처음 열릴 탭 (0: 운동, 1: 식단).
+  /// 처음 열릴 탭 (0: 운동, 1: 식단, 2: 수업).
   final int initialTab;
 
   @override
@@ -89,9 +90,12 @@ class _MemberDetailScreenState extends State<MemberDetailScreen> {
       if (record == null) return;
       _fresh = record;
       _store.addWorkout(_member, record);
-    } else {
+    } else if (_tab == 1) {
       final record = await showMealSheet(context);
       if (record != null) _store.addMeal(_member, record);
+    } else {
+      final note = await showLessonSheet(context);
+      if (note != null) _store.addLesson(_member, note);
     }
   }
 
@@ -111,6 +115,11 @@ class _MemberDetailScreenState extends State<MemberDetailScreen> {
     );
   }
 
+  void _deleteLesson(LessonNote note) {
+    final at = _store.removeLesson(_member, note);
+    _showUndo('수업 기록을 지웠어요', () => _store.addLesson(_member, note, at: at));
+  }
+
   /// 엿새 전부터 오늘까지, 운동이나 식단을 기록한 날인지.
   List<bool> get _week => [
     for (var i = 6; i >= 0; i--) _member.hasRecordOn(daysAgo(i)),
@@ -121,7 +130,7 @@ class _MemberDetailScreenState extends State<MemberDetailScreen> {
     return Scaffold(
       bottomNavigationBar: BottomAction(
         child: PrimaryButton(
-          label: _tab == 0 ? '운동 기록 추가' : '식단 기록 추가',
+          label: const ['운동 기록 추가', '식단 기록 추가', '수업 기록 추가'][_tab],
           icon: Icons.add,
           onPressed: _add,
         ),
@@ -216,7 +225,9 @@ class _MemberDetailScreenState extends State<MemberDetailScreen> {
                     WeekTicks(days: _week, labels: true),
                     const SizedBox(height: 10),
                     PickRow(
-                      labels: const ['운동', '식단'],
+                      labels: widget.solo
+                          ? const ['운동', '식단']
+                          : const ['운동', '식단', '수업'],
                       index: _tab,
                       onChanged: (i) => setState(() => _tab = i),
                     ),
@@ -229,14 +240,16 @@ class _MemberDetailScreenState extends State<MemberDetailScreen> {
               // 기록이 추가되거나 지워지면 다시 그린다.
               child: ListenableBuilder(
                 listenable: _store,
-                builder: (context, _) => _tab == 0
-                    ? _WorkoutList(
-                        member: _member,
-                        solo: widget.solo,
-                        fresh: _fresh,
-                        onDelete: _deleteWorkout,
-                      )
-                    : _MealList(member: _member, onDelete: _deleteMeal),
+                builder: (context, _) => switch (_tab) {
+                  0 => _WorkoutList(
+                    member: _member,
+                    solo: widget.solo,
+                    fresh: _fresh,
+                    onDelete: _deleteWorkout,
+                  ),
+                  1 => _MealList(member: _member, onDelete: _deleteMeal),
+                  _ => _LessonList(member: _member, onDelete: _deleteLesson),
+                },
               ),
             ),
           ],
@@ -332,6 +345,40 @@ class _MealList extends StatelessWidget {
             date: day.key,
             trailing: '${day.value.map((m) => m.type).toSet().length}끼',
             children: [MealRows(meals: day.value, onDelete: onDelete)],
+          ),
+      ],
+    );
+  }
+}
+
+class _LessonList extends StatelessWidget {
+  const _LessonList({required this.member, required this.onDelete});
+
+  final Member member;
+  final ValueChanged<LessonNote> onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    if (member.lessons.isEmpty) {
+      return const EmptyNote(
+        title: '아직 수업 기록이 없어요',
+        body: '수업에서 한 내용을 적어 두면\n다음 수업 전에 바로 볼 수 있어요.',
+      );
+    }
+    final days = groupByDate(member.lessons, (n) => n.date);
+    return ListView(
+      padding: const EdgeInsets.fromLTRB(AppSize.page, 0, AppSize.page, 24),
+      children: [
+        for (final day in days)
+          DayBlock(
+            date: day.key,
+            trailing: '${day.value.length}건',
+            children: [
+              for (final note in day.value) ...[
+                LessonLine(note, onDelete: () => onDelete(note)),
+                const Hairline(),
+              ],
+            ],
           ),
       ],
     );

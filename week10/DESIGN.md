@@ -20,7 +20,7 @@
   - 홈: 오늘 수업(시간순, 여기서 완료 체크)과 챙길 회원(남은 PT 3회 이하, 7일 넘게 기록 없음, 아직 기록 없음). 추가 버튼은 없다.
   - 회원: 회원 목록, 이름 검색, 회원 추가.
   - 일정: 오늘부터의 PT 일정, 일정 추가.
-- 회원 상세: 이름, 목표, 다음 수업, 남은 PT, 몸 상태, 최근 7일 달력 칸, 운동/식단 탭.
+- 회원 상세: 이름, 목표, 다음 수업, 남은 PT, 몸 상태, 최근 7일 달력 칸, 운동/식단/수업 탭(폭을 셋으로 똑같이 나눔). 수업 탭은 트레이너에게만 보인다.
 
 ## 색
 
@@ -53,6 +53,7 @@ SUIT 한 가지. brand 48/800, display 28/800, title 20/800, row 17/700, body 16
 
 - `app_controls.dart`: TopBar, PrimaryButton(파란 면), SecondaryButton, PickRow(밑줄 탭), Hairline.
 - `record_views.dart`: DayBlock(날짜 띠 + 기록, `columns`로 표 머리), WorkoutLine(운동 한 줄), WeekTicks(최근 7일), SwipeToDelete, MealRows(끼니 네 줄).
+- `record_views.dart`의 LessonLine: 수업 기록 한 건. 적은 내용을 그대로 보여 주고 오른쪽 끝 ×로 지운다.
 - `lib/screens/schedule_view.dart`의 SessionTile은 홈 탭과 일정 탭이 함께 쓴다.
 
 ## 움직임

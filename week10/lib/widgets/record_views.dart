@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../models/lesson_note.dart';
 import '../models/meal_record.dart';
 import '../models/workout_record.dart';
 import '../utils/date_utils.dart';
@@ -381,6 +382,40 @@ class MealRows extends StatelessWidget {
       children: [
         for (final type in MealType.values) ...[_row(type), const Hairline()],
       ],
+    );
+  }
+}
+
+/// 수업 기록 한 건. 적은 내용을 그대로 보여 주고 오른쪽 끝에서 지운다.
+class LessonLine extends StatelessWidget {
+  const LessonLine(this.note, {super.key, required this.onDelete});
+
+  final LessonNote note;
+  final VoidCallback onDelete;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 12),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 12),
+              child: Text(note.content, style: AppText.body),
+            ),
+          ),
+          IconButton(
+            tooltip: '수업 기록 삭제',
+            onPressed: onDelete,
+            constraints: const BoxConstraints(minWidth: 44, minHeight: 44),
+            iconSize: 18,
+            color: AppColors.sub,
+            icon: const Icon(Icons.close),
+          ),
+        ],
+      ),
     );
   }
 }

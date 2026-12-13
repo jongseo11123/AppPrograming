@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../utils/date_utils.dart';
+import 'lesson_note.dart';
 import 'meal_record.dart';
 import 'member.dart';
 import 'pt_session.dart';
@@ -171,5 +172,18 @@ class MemberStore extends ChangeNotifier {
     if (index >= 0) member.meals.removeAt(index);
     notifyListeners();
     return index < 0 ? member.meals.length : index;
+  }
+
+  void addLesson(Member member, LessonNote note, {int? at}) {
+    final list = member.lessons;
+    list.insert((at ?? list.length).clamp(0, list.length), note);
+    notifyListeners();
+  }
+
+  int removeLesson(Member member, LessonNote note) {
+    final index = member.lessons.indexOf(note);
+    if (index >= 0) member.lessons.removeAt(index);
+    notifyListeners();
+    return index < 0 ? member.lessons.length : index;
   }
 }

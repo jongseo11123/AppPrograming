@@ -1,4 +1,5 @@
 import '../utils/date_utils.dart';
+import 'lesson_note.dart';
 import 'meal_record.dart';
 import 'member.dart';
 import 'member_store.dart';
@@ -27,6 +28,9 @@ MemberStore buildSampleStore() {
     m,
     MealRecord(date: daysAgo(ago), type: type, content: content),
   );
+
+  void lesson(Member m, int ago, String content) =>
+      store.addLesson(m, LessonNote(date: daysAgo(ago), content: content));
 
   final minsu = store.addMember(
     name: '김민수',
@@ -62,11 +66,15 @@ MemberStore buildSampleStore() {
   meal(minsu, 1, MealType.lunch, '제육덮밥 (밥은 절반만)');
   meal(minsu, 1, MealType.dinner, '연어 구이, 두부, 시금치나물');
 
+  lesson(minsu, 2, '상체. 벤치프레스 자세 잡음.\n팔꿈치가 벌어져서 다음에 다시 확인.');
+  lesson(minsu, 5, '하체. 스쿼트 깊이 좋아짐. 무릎 통증 없음.\n다음 수업에 5kg 올리기로 함.');
+
   w(seoyeon, 0, '데드리프트', 50, 8, 4);
   w(seoyeon, 0, '힙 쓰러스트', 60, 12, 3);
   w(seoyeon, 3, '데드리프트', 45, 8, 4);
   w(seoyeon, 3, '힙 쓰러스트', 60, 12, 3);
   meal(seoyeon, 0, MealType.lunch, '소고기 미역국, 잡곡밥');
+  lesson(seoyeon, 3, '데드리프트 허리 말림 교정. 힙 쓰러스트는 무게 유지.');
 
   w(jihun, 1, '케틀벨 스윙', 12, 15, 4);
   w(jihun, 1, '버피', 0, 10, 3);

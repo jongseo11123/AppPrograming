@@ -174,6 +174,58 @@ void main() {
     expect(find.text('아직 식단 기록이 없어요'), findsOneWidget);
   });
 
+  testWidgets('수업 기록은 적은 회원의 수업 탭에만 날짜별로 쌓이고, 지울 수 있다', (tester) async {
+    // 준비: 회원 두 명을 만들고 가영의 수업 탭을 연다.
+    await enterTrainerHome(tester);
+    await addMember(tester, '가영', '체중 감량');
+    await addMember(tester, '나은', '근력 증가');
+    await tester.tap(find.text('가영'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('수업'));
+    await tester.pumpAndSettle();
+    expect(find.text('아직 수업 기록이 없어요'), findsOneWidget);
+
+    // 실행: 내용을 비우고 저장해 본 뒤, 내용을 적어 저장한다.
+    await tester.tap(find.text('수업 기록 추가'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('수업 기록 저장'));
+    await tester.pumpAndSettle();
+    expect(find.text('수업 내용을 적어 주세요'), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const Key('lesson-content')),
+      '하체. 스쿼트 자세 교정',
+    );
+    await tester.tap(find.text('수업 기록 저장'));
+    await tester.pumpAndSettle();
+
+    // 확인: 오늘 날짜 아래에 한 건으로 보인다.
+    expect(find.text('하체. 스쿼트 자세 교정'), findsOneWidget);
+    expect(find.text('오늘'), findsNWidgets(2)); // 달력 칸과 날짜 띠
+    expect(find.text('1건'), findsOneWidget);
+
+    // 확인: 다른 회원의 수업 탭에는 보이지 않는다.
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('나은'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('수업'));
+    await tester.pumpAndSettle();
+    expect(find.text('하체. 스쿼트 자세 교정'), findsNothing);
+    expect(find.text('아직 수업 기록이 없어요'), findsOneWidget);
+
+    // 확인: 지우면 빈 상태로 돌아간다.
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('가영'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('수업'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('수업 기록 삭제'));
+    await tester.pumpAndSettle();
+    expect(find.text('하체. 스쿼트 자세 교정'), findsNothing);
+    expect(find.text('아직 수업 기록이 없어요'), findsOneWidget);
+  });
+
   testWidgets('일정 탭에서 회원의 PT 일정을 잡고 지운다', (tester) async {
     await enterTrainerHome(tester);
     await addMember(tester, '가영', '체중 감량');

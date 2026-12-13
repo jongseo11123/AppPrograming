@@ -1,4 +1,5 @@
 import '../utils/date_utils.dart';
+import 'lesson_note.dart';
 import 'meal_record.dart';
 import 'workout_record.dart';
 
@@ -43,6 +44,9 @@ class Member {
 
   final List<WorkoutRecord> workouts = [];
   final List<MealRecord> meals = [];
+
+  /// 트레이너가 적은 수업 기록 (그날 수업에서 한 내용).
+  final List<LessonNote> lessons = [];
 
   /// [record]보다 앞선 날에 한 같은 이름의 운동 가운데 가장 최근 것. 없으면 null.
   WorkoutRecord? previousOf(WorkoutRecord record) {

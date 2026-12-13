@@ -159,7 +159,7 @@ class FieldLabel extends StatelessWidget {
   }
 }
 
-/// 밑줄 탭 (운동 / 식단). 고른 탭 아래에 파란 줄이 그어진다.
+/// 밑줄 탭 (운동 / 식단 / 수업). 폭을 똑같이 나눠 가지고, 고른 탭 아래에 파란 줄이 그어진다.
 class PickRow extends StatelessWidget {
   const PickRow({
     super.key,
@@ -174,7 +174,11 @@ class PickRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(children: [for (var i = 0; i < labels.length; i++) _pick(i)]);
+    return Row(
+      children: [
+        for (var i = 0; i < labels.length; i++) Expanded(child: _pick(i)),
+      ],
+    );
   }
 
   Widget _pick(int i) {
@@ -185,8 +189,7 @@ class PickRow extends StatelessWidget {
       child: InkWell(
         onTap: () => onChanged(i),
         child: Container(
-          constraints: const BoxConstraints(minHeight: 48, minWidth: 64),
-          margin: const EdgeInsets.only(right: 20),
+          constraints: const BoxConstraints(minHeight: 48),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             border: Border(
